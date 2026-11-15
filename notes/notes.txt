@@ -1,0 +1,18 @@
+Creating .venv folder
+python3 -m venv .venv
+
+Creating a requirements.txt file
+pip freeze > requirements.txt
+pip install -r requirements.txt
+
+# 1. Configure (once, or after deleting build/)
+cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug
+
+# 2. Build (every time you change code)
+cmake --build build -j      # or cd build && make -j
+
+# 3. Run your program
+./build/tycho_main
+
+# 4. Run the tests
+ctest --test-dir build --output-on-failure

@@ -1,0 +1,4 @@
+gmsh -2 meshes/plate.geo -o plate.msh                       # default size
+gmsh -2 meshes/plate.geo -setnumber lc 0.05 -o plate_h2.msh # finer
+gmsh -2 meshes/plate.geo -setnumber lc 0.025 -o plate_h3.msh
+gmsh plate.msh                                              # open the result in the GUI
