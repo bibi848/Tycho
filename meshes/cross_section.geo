@@ -1,13 +1,11 @@
 // All measurements in mm
 
 // Measurements are in radial and hoop directions
-DefineConstant[ i_t = {0.7, Name "inner wall thickness"}, 
-                h_c = {1.0, Name "channel height"}, 
-                w_c = {2.0, Name "channel width"},
-                w_r = {1.0, Name "rib width"}, 
-                o_t = {2.0, Name "outer wall thickness"}, 
-                r_c = {0.1, Name "channel radii"},
-                r_i = {20.0, Name "inner radius"},
+DefineConstant[ i_t = {1.0, Name "inner wall thickness"},
+                o_t = {2.0, Name "outer wall thickness"},
+                r_i = {10.0, Name "inner radius"},
+                h_c = {1.0, Name "channel height"},
+                r_c = {0.1, Name "channel inner radii"},
                 lc  = {0.05, Name "mesh size"} 
                 ];
 
@@ -41,4 +39,23 @@ Circle(7) = {8, 1, 9};
 Circle(8) = {9, 1, 6};
 
 Curve Loop(2) = {5, 6, 7, 8};
-Plane Surface(1) = {1, 2};
+
+// Single cooling channel
+Point(10) = {r_i+i_t, 0, 0, lc};
+Point(11) = {0, r_i+i_t, 0, lc};
+Point(12) = {0, r_i+i_t+h_c, 0, lc};
+Point(13) = {r_i+i_t+h_c, 0, 0, lc};
+
+Circle(9)  = {10, 1, 11};
+Line(10)   = {11, 12};
+Circle(11) = {12, 1, 13};
+Line(12)   = {13, 10};
+
+Curve Loop(3) = {9, 10, 11, 12};
+
+Plane Surface(1) = {1, 2, 3};
+
+
+
+
+
