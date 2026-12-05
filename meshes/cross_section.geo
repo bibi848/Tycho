@@ -108,3 +108,5 @@ Physical Curve("outer_wall")    = {ringCurves~{0}[]};
 Physical Curve("hot_gas_wall")  = {ringCurves~{1}[]};
 Physical Curve("channel_walls") = {channelCurves[]};
 Physical Surface("solid")       = {s};
+
+Mesh.MshFileVersion = 2.2;
