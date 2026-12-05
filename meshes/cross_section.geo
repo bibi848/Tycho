@@ -15,7 +15,7 @@ DefineConstant[
   w_c = {3.0,  Min 0, Name "Channel width (hoop, at mid-height)"},
   h_c = {1.0,  Min 0, Name "Channel height (radial)"},
   r_c = {0.1,  Min 0, Name "Channel corner radius"},
-  th0 = {0.0,         Name "Angle of first channel (rad)"},
+  th0 = {1.0,         Name "Angle of first channel (rad)"},
   r_i = {10.0, Min 0, Name "Inner radius"},
   i_t = {1.0,  Min 0, Name "Inner wall thickness"},
   o_t = {2.0,  Min 0, Name "Outer wall thickness"},
