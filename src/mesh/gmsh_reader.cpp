@@ -13,12 +13,6 @@ constexpr int GMSH_LINE     = 1;
 constexpr int GMSH_TRIANGLE = 2;
 constexpr int GMSH_POINT    = 15;
 
-void expect(std::istream& in, const std::string& token) {
-    std::string s;
-    in >> s;
-    if (s != token)
-        throw std::runtime_error("msh: expected '" + token + "', got '" + s + "'");
-}
 
 } // namespace
 
@@ -39,7 +33,6 @@ std::vector<int> Mesh::nodes_on(const std::string& name) const {
 
 Mesh read_gmsh(const std::string& path) {
     std::ifstream in(path);
-    if (!in) throw std::runtime_error("cannot open mesh file: " + path);
 
     Mesh mesh;
     std::unordered_map<long, int> id_to_index; // gmsh node ids need not be contiguous

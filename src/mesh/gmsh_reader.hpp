@@ -1,11 +1,12 @@
 #pragma once
+
 #include <array>
 #include <map>
 #include <string>
 #include <vector>
 #include <Eigen/Dense>
 
-// A 2D linear triangle mesh read from a gmsh ASCII .msh (format 2.2) file.
+// A 2D linear triangle mesh read from a gmsh 2.2 file.
 struct Mesh {
     // Node coordinates, one row per node: (x, y). z is ignored.
     Eigen::MatrixX2d nodes;
