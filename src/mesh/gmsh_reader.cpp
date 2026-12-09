@@ -8,7 +8,7 @@
 
 namespace {
 
-// gmsh element type codes we understand.
+// gmsh element type codes
 constexpr int GMSH_LINE     = 1;
 constexpr int GMSH_TRIANGLE = 2;
 constexpr int GMSH_POINT    = 15;
@@ -35,42 +35,43 @@ Mesh read_gmsh(const std::string& path) {
     std::ifstream in(path);
 
     Mesh mesh;
-    std::unordered_map<long, int> id_to_index; // gmsh node ids need not be contiguous
+
+    // gmsh node ids
+    std::unordered_map<long, int> id_to_index;
 
     std::string section;
-    while (in >> section) {
-        if (section == "$MeshFormat") {
+    while (in >> section)
+    {
+        if (section == "$MeshFormat")
+        {
             double version; int file_type, data_size;
             in >> version >> file_type >> data_size;
-            if (version < 2.0 || version >= 3.0 || file_type != 0)
-                throw std::runtime_error("msh: only ASCII format 2.x is supported "
-                                         "(set Mesh.MshFileVersion = 2.2 in the .geo)");
-            expect(in, "$EndMeshFormat");
         }
-        else if (section == "$PhysicalNames") {
+
+        else if (section == "$PhysicalNames")
+        {
             int n; in >> n;
-            for (int i = 0; i < n; ++i) {
+            for (int i = 0; i < n; ++i)
+            {
                 int dim, tag; in >> dim >> tag;
                 std::string rest;
                 std::getline(in, rest);
                 auto a = rest.find('"'), b = rest.rfind('"');
-                if (a == std::string::npos || b == a)
-                    throw std::runtime_error("msh: bad physical name line");
                 mesh.physical_names[rest.substr(a + 1, b - a - 1)] = tag;
             }
-            expect(in, "$EndPhysicalNames");
         }
-        else if (section == "$Nodes") {
+        else if (section == "$Nodes")
+        {
             int n; in >> n;
             mesh.nodes.resize(n, 2);
-            for (int i = 0; i < n; ++i) {
+            for (int i = 0; i < n; ++i)
+            {
                 long id; double x, y, z;
                 in >> id >> x >> y >> z;
                 mesh.nodes(i, 0) = x;
                 mesh.nodes(i, 1) = y;
                 id_to_index[id] = i;
             }
-            expect(in, "$EndNodes");
         }
         else if (section == "$Elements") {
             int n; in >> n;
@@ -100,7 +101,6 @@ Mesh read_gmsh(const std::string& path) {
                                              " (only linear triangles are supported)");
                 }
             }
-            expect(in, "$EndElements");
         }
         else if (!section.empty() && section[0] == '$' &&
                  section.rfind("$End", 0) != 0) {
