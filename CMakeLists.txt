@@ -17,7 +17,7 @@ target_compile_features(tycho PUBLIC cxx_std_17)
 target_link_libraries(tycho PUBLIC Eigen3::Eigen)
 target_compile_options(tycho PRIVATE -Wall -Wextra -Wpedantic)
 
-# Meshes: generated from meshes/*.geo into build/meshes/ whenever the .geo changes
+# Meshes
 set(MESH_DIR ${CMAKE_BINARY_DIR}/meshes)
 file(MAKE_DIRECTORY ${MESH_DIR})
 foreach(name plate channel)
