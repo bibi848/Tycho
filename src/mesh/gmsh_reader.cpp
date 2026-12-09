@@ -5,6 +5,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <unordered_map>
+#include <vector>
 
 namespace {
 
@@ -16,15 +17,22 @@ constexpr int GMSH_POINT    = 15;
 
 } // namespace
 
-std::vector<int> Mesh::nodes_on(const std::string& name) const {
+std::vector<int> Mesh::nodes_on(const std::string& name) const
+{
     auto it = physical_names.find(name);
     if (it == physical_names.end())
+    {
         throw std::runtime_error("mesh has no physical group named '" + name + "'");
+    }
 
     std::vector<int> out;
     for (std::size_t e = 0; e < lines.size(); ++e)
+    {
         if (line_tags[e] == it->second)
+        {
             out.insert(out.end(), lines[e].begin(), lines[e].end());
+        }
+    }
 
     std::sort(out.begin(), out.end());
     out.erase(std::unique(out.begin(), out.end()), out.end());
@@ -42,75 +50,98 @@ Mesh read_gmsh(const std::string& path) {
     std::string section;
     while (in >> section)
     {
-        if (section == "$MeshFormat")
+        if (section == "$PhysicalNames")
         {
-            double version; int file_type, data_size;
-            in >> version >> file_type >> data_size;
-        }
+            int n;
+            in >> n;
 
-        else if (section == "$PhysicalNames")
-        {
-            int n; in >> n;
             for (int i = 0; i < n; ++i)
             {
-                int dim, tag; in >> dim >> tag;
+                int dim, tag;
+                in >> dim >> tag;
                 std::string rest;
                 std::getline(in, rest);
                 auto a = rest.find('"'), b = rest.rfind('"');
                 mesh.physical_names[rest.substr(a + 1, b - a - 1)] = tag;
             }
         }
+
         else if (section == "$Nodes")
         {
-            int n; in >> n;
+            int n;
+            in >> n;
             mesh.nodes.resize(n, 2);
+
             for (int i = 0; i < n; ++i)
             {
-                long id; double x, y, z;
+                long id;
+                double x, y, z;
+
                 in >> id >> x >> y >> z;
                 mesh.nodes(i, 0) = x;
                 mesh.nodes(i, 1) = y;
                 id_to_index[id] = i;
             }
         }
-        else if (section == "$Elements") {
-            int n; in >> n;
-            for (int i = 0; i < n; ++i) {
-                long id; int type, ntags;
+
+        else if (section == "$Elements")
+        {
+            int n;
+            in >> n;
+            for (int i = 0; i < n; ++i)
+            {
+                long id;
+                int type, ntags;
                 in >> id >> type >> ntags;
+
                 std::vector<int> tags(ntags);
-                for (auto& t : tags) in >> t;
+                for (auto& t : tags)
+                {
+                    in >> t;
+                }
+
                 int phys = ntags > 0 ? tags[0] : 0;
 
-                auto node = [&]() {
-                    long nid; in >> nid;
+                auto node = [&]()
+                {
+                    long nid;
+                    in >> nid;
                     return id_to_index.at(nid);
                 };
 
-                if (type == GMSH_POINT) {
+                if (type == GMSH_POINT)
+                {
                     node();
-                } else if (type == GMSH_LINE) {
+                }
+
+                else if (type == GMSH_LINE)
+                {
                     mesh.lines.push_back({node(), node()});
                     mesh.line_tags.push_back(phys);
-                } else if (type == GMSH_TRIANGLE) {
+                }
+
+                else if (type == GMSH_TRIANGLE)
+                {
                     int a = node(), b = node(), c = node();
                     mesh.triangles.push_back({a, b, c});
-                } else {
-                    throw std::runtime_error("msh: unsupported element type " +
-                                             std::to_string(type) +
-                                             " (only linear triangles are supported)");
+                }
+
+                else
+                {
+                    throw std::runtime_error("Unknown type");
                 }
             }
         }
-        else if (!section.empty() && section[0] == '$' &&
-                 section.rfind("$End", 0) != 0) {
-            // Unknown section (e.g. $NodeData): skip to its end marker.
+
+        else if (!section.empty() && section[0] == '$' && section.rfind("$End", 0) != 0)
+        {
+            // Unknown section
             std::string end = "$End" + section.substr(1), s;
             while (in >> s && s != end) {}
         }
     }
 
     if (mesh.nodes.rows() == 0 || mesh.triangles.empty())
-        throw std::runtime_error("msh: no nodes or triangles found in " + path);
+        throw std::runtime_error("no nodes or triangles found in " + path);
     return mesh;
 }

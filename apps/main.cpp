@@ -1,6 +1,4 @@
-// Steady thermal distribution in a regen channel unit cell (meshes/channel.geo).
-//
-// Usage (from the repo root): ./build/tycho_main [mesh.msh] [output.vtu]
+// Steady thermal distribution in a regen channel
 
 #include <iostream>
 #include <map>
