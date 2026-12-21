@@ -1,35 +1,42 @@
-// Parametric cross-section of a regen nozzle.
-// All measurements in mm, angles in radians.
+// Parametric cross-section of a regen nozzle, cut perpendicular to the nozzle axis.
+// mm, radians
 
-// Layout:
 // r_i:                   inner surface
 // r_i + i_t:             channel floor   (R1)
 // r_i + i_t + h_c:       channel ceiling (R2)
 // r_i + i_t + h_c + o_t: outer surface   (r_o)
 
-// N channels are spaced evenly around the ring.
+// N helical channels are spaced evenly around the ring.
 // Each channel has curved floor and ceiling, radial side walls, and corners rounded with radius r_c.
 
 DefineConstant[
-  N   = {9,   Min 1, Max 500, Step 1, Name "Number of channels"},
-  w_c = {3.0,  Min 0, Name "Channel width (hoop, at mid-height)"},
-  h_c = {1.0,  Min 0, Name "Channel height (radial)"},
-  r_c = {0.1,  Min 0, Name "Channel corner radius"},
-  th0 = {1.0,         Name "Angle of first channel (rad)"},
-  r_i = {10.0, Min 0, Name "Inner radius"},
-  i_t = {1.0,  Min 0, Name "Inner wall thickness"},
-  o_t = {2.0,  Min 0, Name "Outer wall thickness"},
-  lc  = {0.1,  Min 0, Name "Mesh size"}
+  N   = {54,    Min 1, Max 500, Step 1, Name "Number of channels"},
+  w_r = {1.0,   Min 0,                  Name "Rib width (normal to the channel)"},
+  phi = {40,    Min 0, Max 89,          Name "Helix angle to the generatrix (deg)"},
+  h_c = {1.5,   Min 0,                  Name "Channel height (radial)"},
+  r_c = {0.55,  Min 0,                  Name "Channel corner radius"},
+  th0 = {1.0,                           Name "Angle of first channel (rad)"},
+  r_i = {20.78, Min 0,                  Name "Inner radius"},
+  i_t = {0.8,   Min 0,                  Name "Inner wall thickness"},
+  o_t = {2.0,   Min 0,                  Name "Outer wall thickness"},
+  lc  = {0.1,   Min 0,                  Name "Mesh size"}
 ];
 
 // Parameters
 r_o = r_i + i_t + h_c + o_t; // outer radius
 R1  = r_i + i_t;             // channel floor radius
 R2  = R1 + h_c;              // channel ceiling radius
-R_m = 0.5*(R1 + R2);         // channel mid-height radius
+dth = 2*Pi/N;                // angular pitch between channels
 
-dth   = 2*Pi/N;              // angular pitch between channels
-alpha = w_c/(2*R_m);         // half the angle a channel spans
+// Channel width at the floor, true width, normal to the channel:
+// w = (2 Pi R1 / N) cos(phi) - w_r
+// A helical channel cut perpendicular to the axis looks 1/cos(phi) wider, so in this section
+// w / cos(phi) = 2 Pi R1 / N - w_r / cos(phi)
+alpha = 0.5*(dth - w_r/(Cos(phi*Pi/180)*R1)); // half the angle a channel spans
+
+If (alpha <= 0)
+  Error("Ribs do not fit: N*w_r/cos(phi) is larger than the floor circumference");
+EndIf
 
 // Corner fillets
 // floor corners:   centre at radius rho1 = R1 + r_c, rotated beta1 = asin(r_c/rho1) into the channel
@@ -37,6 +44,10 @@ alpha = w_c/(2*R_m);         // half the angle a channel spans
 // The fillet touches the side wall at radius d = sqrt(rho^2 - r_c^2)
 rho1  = R1 + r_c;  beta1 = Asin(r_c/rho1);  d1 = Sqrt(rho1^2 - r_c^2);
 rho2  = R2 - r_c;  beta2 = Asin(r_c/rho2);  d2 = Sqrt(rho2^2 - r_c^2);
+
+If (beta1 >= alpha || beta2 >= alpha || 2*r_c >= h_c)
+  Error("Corner radius r_c is too large for the channel");
+EndIf
 
 // Outer and inner rings
 o = newp; Point(o) = {0, 0, 0, lc}; // Centre
@@ -103,10 +114,10 @@ EndFor
 // Surface
 s = news; Plane Surface(s) = {ringLoop[0], ringLoop[1], channelLoops[]};
 
-// Groups
-Physical Curve("outer_wall")    = {ringCurves~{0}[]};
-Physical Curve("hot_gas_wall")  = {ringCurves~{1}[]};
-Physical Curve("channel_walls") = {channelCurves[]};
-Physical Surface("solid")       = {s};
+// Groups, named as in channel.geo so both meshes share the same boundary conditions
+Physical Curve("Outer")        = {ringCurves~{0}[]};
+Physical Curve("Hot Gas")      = {ringCurves~{1}[]};
+Physical Curve("Coolant Wall") = {channelCurves[]};
+Physical Surface("Solid")      = {s};
 
 Mesh.MshFileVersion = 2.2;

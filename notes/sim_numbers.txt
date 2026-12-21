@@ -1,0 +1,72 @@
+ - Start with a throat simulation, 2nd most important would be the base of the nozzle.
+ - No. Channels = 54
+ - Channel height = 1.5mm
+ - Channel Width: calculated
+ - Choose own corner radius = we'll see
+ - Inner radius = see RPA output or excel
+ - Inner wall thickness 0.8mm
+ - Outer wall thickness 2mm
+ - Alloy: LPBF AlSi10Mg
+ - See properties in Data_Analysis/AlSi10Mg_properties.csv. Young's modulus cannot be determined accurately above 100 deg C.
+ - Poisson ratio: 0.33
+ - Thermal expansion coefficient: 0.000027
+ - Thermal conductivity: 130
+ - Temperature of inner gas wall and coolant chamber walls = see RPA output.
+ - Keep outer shell as insulated for now.
+ - Pressures = See RPA output
+ - Von Mises to combine pressure and thermal stresses.
+ - No axial restraint (nozzle is free to expand).
+
+
+Stations
+                      THROAT              NOZZLE BASE (exit)
+  Axial position x    128.99 mm           219.38 mm
+  Inner radius r_i    20.78 mm            50.77 mm
+  Outer radius r_o    25.08 mm            55.07 mm            r_i + i_t + h_c + o_t
+
+Geometry
+  N    = 54
+  h_c  = 1.5 mm
+  i_t  = 0.8 mm
+  o_t  = 2.0 mm
+  r_c  = 0.55 mm
+  Channels are helical at 40 deg to the generatrix, rib width 1 mm.
+  Width: w = (2*pi*(r_i + i_t)/N) * cos(40 deg) - rib
+
+                                   THROAT          EXIT
+  Channel width w                  0.92 mm         3.60 mm
+  Width in the cross-section cut   1.21 mm         4.69 mm      w / cos(40 deg)
+  Rib width in the cut             1.31 mm         1.31 mm      1 / cos(40 deg)
+  Single printed part (LPBF), one material, no interface.
+
+Material (LPBF AlSi10Mg)
+  nu      = 0.33
+  alpha   = 27e-6 1/K
+  k       = 130 W/m/K
+  E       temperature dependent, from Data_Analysis/AlSi10Mg_properties.csv
+                                   THROAT          EXIT
+            at Twg                 62.6 GPa        67.7 GPa
+            at Twc                 64.9 GPa        68.3 GPa
+  Yield   interpolated from the same csv
+            at Twg                 94.4 MPa        167.6 MPa
+            at Twc                 145.2 MPa       172.0 MPa
+
+BCs
+                                   THROAT          EXIT
+  Hot Gas      Twg (Dirichlet)     553.48 K        453.12 K
+  Coolant Wall Twc (Dirichlet)     497.73 K        443.96 K
+  Outer        insulated
+  Wall dT = Twg - Twc              55.75 K         9.16 K
+
+Pressures
+                                   THROAT          EXIT
+  Gas p_g on Hot Gas               2.2728 MPa      0.1013 MPa   Data_Analysis/gas_pressure.csv
+  Coolant p_l on Coolant Wall      4.769 MPa       5.000 MPa    RPA "pc" column
+  Thrust: 8 kN, applied as a net axial load
+
+Excel results at the throat (for comparison)
+  Thermal hoop                     72.9 MPa
+  Pressure hoop                    1.7 MPa
+  Thermal axial                    73.0 MPa
+  Thrust axial                     15.5 MPa
+  Von Mises (coolant face)         87.2 MPa   SF 1.10

@@ -4,7 +4,32 @@
 #include <iomanip>
 #include <stdexcept>
 
+namespace {
+
+void write_fields(std::ofstream& out, const std::string& tag, const Fields& fields)
+{
+    out << "<" << tag << ">\n";
+
+    for (const auto& [name, field] : fields)
+    {
+        out << "<DataArray type=\"Float64\" Name=\"" << name << "\" format=\"ascii\">\n";
+
+        for (Eigen::Index i = 0; i < field.size(); ++i)
+            out << field(i) << '\n';
+
+        out << "</DataArray>\n";
+    }
+
+    out << "</" << tag << ">\n";
+}
+
+} // namespace
+
 void write_vtu(const std::string& path, const Mesh& mesh, const std::string& field_name, const Eigen::VectorXd& field) {
+    write_vtu(path, mesh, Fields{{field_name, field}});
+}
+
+void write_vtu(const std::string& path, const Mesh& mesh, const Fields& point_fields, const Fields& cell_fields) {
     std::ofstream out(path);
 
     if (!out)
@@ -20,13 +45,8 @@ void write_vtu(const std::string& path, const Mesh& mesh, const std::string& fie
         << "<UnstructuredGrid>\n"
         << "<Piece NumberOfPoints=\"" << n_points << "\" NumberOfCells=\"" << n_cells << "\">\n";
 
-    out << "<PointData Scalars=\"" << field_name << "\">\n"
-        << "<DataArray type=\"Float64\" Name=\"" << field_name << "\" format=\"ascii\">\n";
-
-    for (Eigen::Index i = 0; i < field.size(); ++i)
-        out << field(i) << '\n';
-
-    out << "</DataArray>\n</PointData>\n";
+    write_fields(out, "PointData", point_fields);
+    write_fields(out, "CellData", cell_fields);
 
     out << "<Points>\n<DataArray type=\"Float64\" NumberOfComponents=\"3\" format=\"ascii\">\n";
 

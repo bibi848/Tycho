@@ -10,6 +10,7 @@ add_library(tycho
     src/mesh/gmsh_reader.cpp
     src/thermal/conduction.cpp
     src/io/vtu_writer.cpp
+    src/structural/thermal_stress.cpp
 )
 
 target_include_directories(tycho PUBLIC src)
@@ -20,7 +21,7 @@ target_compile_options(tycho PRIVATE -Wall -Wextra -Wpedantic)
 # Meshes
 set(MESH_DIR ${CMAKE_BINARY_DIR}/meshes)
 file(MAKE_DIRECTORY ${MESH_DIR})
-foreach(name plate channel)
+foreach(name plate channel cross_section)
     add_custom_command(
         OUTPUT  ${MESH_DIR}/${name}.msh
         COMMAND ${GMSH_EXE} -2 ${CMAKE_SOURCE_DIR}/meshes/${name}.geo
@@ -40,3 +41,7 @@ enable_testing()
 add_executable(test_conduction tests/test_conduction.cpp)
 target_link_libraries(test_conduction PRIVATE tycho)
 add_test(NAME conduction_patch COMMAND test_conduction ${MESH_DIR}/plate.msh)
+
+add_executable(test_thermal_stress tests/test_thermal_stress.cpp)
+target_link_libraries(test_thermal_stress PRIVATE tycho)
+add_test(NAME thermal_stress_patch COMMAND test_thermal_stress ${MESH_DIR}/plate.msh)

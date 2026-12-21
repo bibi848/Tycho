@@ -1,0 +1,10 @@
+test_temperature_celsius,elastic_modulus_gpa,yieldstress_mpa,ultimate_tensile_stress_mpa
+25,77.6,204,358
+50,75.5,198,341
+100,72.8,181,286
+150,69.6,182,241
+200,66.4,158,189
+250,63.3,132,149
+300,62.2,70,73
+350,57.1,30,33
+400,54.0,12,14

@@ -1,0 +1,5 @@
+label,axial_length_mm,pressure_pa
+injector,0,4000000
+end_of_chamber,98.16,3934800
+throat,128.99,2272800
+end_of_nozzle,219.38,101300
