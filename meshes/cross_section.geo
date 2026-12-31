@@ -14,12 +14,12 @@ DefineConstant[
   w_r = {1.0,   Min 0,                  Name "Rib width (normal to the channel)"},
   phi = {40,    Min 0, Max 89,          Name "Helix angle to the generatrix (deg)"},
   h_c = {1.5,   Min 0,                  Name "Channel height (radial)"},
-  r_c = {0.55,  Min 0,                  Name "Channel corner radius"},
+  r_c = {0.1,  Min 0,                  Name "Channel corner radius"},
   th0 = {1.0,                           Name "Angle of first channel (rad)"},
   r_i = {20.78, Min 0,                  Name "Inner radius"},
   i_t = {0.8,   Min 0,                  Name "Inner wall thickness"},
   o_t = {2.0,   Min 0,                  Name "Outer wall thickness"},
-  lc  = {0.1,   Min 0,                  Name "Mesh size"}
+  lc  = {0.02,   Min 0,                  Name "Mesh size"}
 ];
 
 // Parameters

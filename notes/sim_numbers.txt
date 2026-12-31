@@ -19,7 +19,7 @@
 
 
 Stations
-                      THROAT              NOZZLE BASE (exit)
+                      THROAT              NOZZLE BASE
   Axial position x    128.99 mm           219.38 mm
   Inner radius r_i    20.78 mm            50.77 mm
   Outer radius r_o    25.08 mm            55.07 mm            r_i + i_t + h_c + o_t
@@ -29,7 +29,7 @@ Geometry
   h_c  = 1.5 mm
   i_t  = 0.8 mm
   o_t  = 2.0 mm
-  r_c  = 0.55 mm
+  r_c  = 0.1 mm
   Channels are helical at 40 deg to the generatrix, rib width 1 mm.
   Width: w = (2*pi*(r_i + i_t)/N) * cos(40 deg) - rib
 
