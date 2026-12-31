@@ -1,0 +1,8 @@
+# Inputs for each cross-section
+# r_i, T_wg, T_wc, p_coolant: rows of the RPA thermal output at x_mm. p_gas: gas_pressure.csv.
+# end_of_chamber: gas_pressure.csv puts it at 98.16 mm, which is not an RPA row. This is the nearest RPA row, 98.71 mm, not interpolated.
+name,x_mm,r_i_mm,T_wg_K,T_wc_K,p_gas_MPa,p_coolant_MPa
+injector,0.00,46.46,362.86,359.13,4.0000,4.504
+end_of_chamber,98.71,33.44,529.80,503.33,3.9348,4.586
+throat,128.99,20.78,553.48,497.73,2.2728,4.769
+end_of_nozzle,219.38,50.77,453.12,443.96,0.1013,5.000

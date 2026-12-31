@@ -19,7 +19,8 @@ DefineConstant[
   r_i = {20.78, Min 0,                  Name "Inner radius"},
   i_t = {0.8,   Min 0,                  Name "Inner wall thickness"},
   o_t = {2.0,   Min 0,                  Name "Outer wall thickness"},
-  lc  = {0.02,   Min 0,                  Name "Mesh size"}
+  lc  = {0.05,  Min 0,                  Name "Mesh size"},
+  lc_c = {0.02, Min 0,                  Name "Mesh size at the channel corners"}
 ];
 
 // Parameters
@@ -78,22 +79,22 @@ For i In {0:N-1}
 
   // Points listed anticlockwise around the channel starting on the floor.
   // Floor and ceiling are split at the centre line so no arc reaches Pi.
-  p1  = newp; Point(p1)  = {R1*Cos(a+beta1),   R1*Sin(a+beta1),   0, lc}; // floor, right fillet end
+  p1  = newp; Point(p1)  = {R1*Cos(a+beta1),   R1*Sin(a+beta1),   0, lc_c}; // floor, right fillet end
   p2  = newp; Point(p2)  = {R1*Cos(th),        R1*Sin(th),        0, lc}; // floor, middle
-  p3  = newp; Point(p3)  = {R1*Cos(b-beta1),   R1*Sin(b-beta1),   0, lc}; // floor, left fillet end
-  p4  = newp; Point(p4)  = {d1*Cos(b),         d1*Sin(b),         0, lc}; // left wall, bottom
-  p5  = newp; Point(p5)  = {d2*Cos(b),         d2*Sin(b),         0, lc}; // left wall, top
-  p6  = newp; Point(p6)  = {R2*Cos(b-beta2),   R2*Sin(b-beta2),   0, lc}; // ceiling, left fillet end
+  p3  = newp; Point(p3)  = {R1*Cos(b-beta1),   R1*Sin(b-beta1),   0, lc_c}; // floor, left fillet end
+  p4  = newp; Point(p4)  = {d1*Cos(b),         d1*Sin(b),         0, lc_c}; // left wall, bottom
+  p5  = newp; Point(p5)  = {d2*Cos(b),         d2*Sin(b),         0, lc_c}; // left wall, top
+  p6  = newp; Point(p6)  = {R2*Cos(b-beta2),   R2*Sin(b-beta2),   0, lc_c}; // ceiling, left fillet end
   p7  = newp; Point(p7)  = {R2*Cos(th),        R2*Sin(th),        0, lc}; // ceiling, middle
-  p8  = newp; Point(p8)  = {R2*Cos(a+beta2),   R2*Sin(a+beta2),   0, lc}; // ceiling, right fillet end
-  p9  = newp; Point(p9)  = {d2*Cos(a),         d2*Sin(a),         0, lc}; // right wall, top
-  p10 = newp; Point(p10) = {d1*Cos(a),         d1*Sin(a),         0, lc}; // right wall, bottom
+  p8  = newp; Point(p8)  = {R2*Cos(a+beta2),   R2*Sin(a+beta2),   0, lc_c}; // ceiling, right fillet end
+  p9  = newp; Point(p9)  = {d2*Cos(a),         d2*Sin(a),         0, lc_c}; // right wall, top
+  p10 = newp; Point(p10) = {d1*Cos(a),         d1*Sin(a),         0, lc_c}; // right wall, bottom
 
   // Fillet centres
-  f1 = newp; Point(f1) = {rho1*Cos(b-beta1), rho1*Sin(b-beta1), 0, lc}; // floor-left
-  f2 = newp; Point(f2) = {rho2*Cos(b-beta2), rho2*Sin(b-beta2), 0, lc}; // ceiling-left
-  f3 = newp; Point(f3) = {rho2*Cos(a+beta2), rho2*Sin(a+beta2), 0, lc}; // ceiling-right
-  f4 = newp; Point(f4) = {rho1*Cos(a+beta1), rho1*Sin(a+beta1), 0, lc}; // floor-right
+  f1 = newp; Point(f1) = {rho1*Cos(b-beta1), rho1*Sin(b-beta1), 0, lc_c}; // floor-left
+  f2 = newp; Point(f2) = {rho2*Cos(b-beta2), rho2*Sin(b-beta2), 0, lc_c}; // ceiling-left
+  f3 = newp; Point(f3) = {rho2*Cos(a+beta2), rho2*Sin(a+beta2), 0, lc_c}; // ceiling-right
+  f4 = newp; Point(f4) = {rho1*Cos(a+beta1), rho1*Sin(a+beta1), 0, lc_c}; // floor-right
 
   c1  = newc; Circle(c1)  = {p1, o, p2};    // floor
   c2  = newc; Circle(c2)  = {p2, o, p3};    // floor

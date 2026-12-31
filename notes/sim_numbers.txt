@@ -62,7 +62,7 @@ Pressures
                                    THROAT          EXIT
   Gas p_g on Hot Gas               2.2728 MPa      0.1013 MPa   Data_Analysis/gas_pressure.csv
   Coolant p_l on Coolant Wall      4.769 MPa       5.000 MPa    RPA "pc" column
-  Thrust: 8 kN, applied as a net axial load
+  Thrust: 8 kN, applied as a net compressive axial load
 
 Excel results at the throat (for comparison)
   Thermal hoop                     72.9 MPa

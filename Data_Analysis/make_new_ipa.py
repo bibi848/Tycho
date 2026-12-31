@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "Data_IPA"
+DATA_DIR = ROOT / "Data_Analysis" / "Data_IPA"
 OUT_DIR = DATA_DIR / "New_IPA"
 OUT_DIR.mkdir(exist_ok=True)
 

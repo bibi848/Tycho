@@ -1,4 +1,5 @@
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 ctest --test-dir build
-./build/tycho_main
-paraview build/cross_section.vtu
+./build/tycho_main                 # all stations in Data_Analysis/stations.csv
+./build/tycho_main throat          # or only the ones named
+paraview build/throat.vtu          # also injector, end_of_chamber, end_of_nozzle

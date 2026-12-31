@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "Data_IPA"
+DATA_DIR = ROOT / "Data_Analysis" / "Data_IPA"
 IMG_DIR = ROOT / "images"
 IMG_DIR.mkdir(exist_ok=True)
 
